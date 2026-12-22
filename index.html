@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COP 2.0 for participants</title>
+<meta name="claude:search" content="A learner portal for a leaders' community of practice running 21-day AI sprints. A participant sees this week's task, drafts a short reflection and copies it to post in the team channel, reads five highlighted peer reflections and finds their place on a leaderboard. The host adds the highlights and types names and scores into the leaderboard. It looks like a precision instrument: an aluminium ground, black type and a 21-day scale with an orange pointer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#0c0d0e,#f1f2f3);--soft:light-dark(#4b4f55,#abb0b7);--line:light-dark(#c3c6cb,#3a3d42);--pan:light-dark(#f8f8f9,#1f2124);--inv:light-dark(#0c0d0e,#f1f2f3);--invt:light-dark(#fff,#0c0d0e);--invs:light-dark(#b9bdc3,#4b4f55);--or:#ff4f00;--ort:light-dark(#b83600,#ff8a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}.soft{color:var(--soft)}.sm{font-size:14px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#pv{background:var(--or);color:#0c0d0e;font-size:14px}
+#pv .in{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding-block:6px}
+#pv label{display:flex;gap:8px;align-items:center}
+#pv select,#pv button{background:transparent;border:1px solid #0c0d0e;border-radius:6px;padding:0 10px;color:#0c0d0e;min-height:44px}
+#pv #pub{background:#0c0d0e;color:#fff}#pv #gh{color:#0c0d0e;font-weight:600;text-decoration:underline}#pv #live{flex:1 1 200px}
+#pv option{background:#fff;color:#000}#pv :focus-visible{outline-color:#0c0d0e}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+nav .in{display:flex;gap:4px 22px;align-items:center;overflow-x:auto}
+nav b{flex:none;font-weight:600;font-size:18px;white-space:nowrap;margin-right:8px}
+nav a{color:var(--soft);text-decoration:none;white-space:nowrap;padding:13px 2px;border-bottom:3px solid transparent;flex:none}
+nav a[aria-current]{color:var(--ink);border-color:var(--or)}
+main{padding-block:clamp(24px,4vw,48px) 72px}
+main>*+*{margin-top:clamp(28px,4vw,48px)}
+.sub{margin-top:14px;max-width:62ch;font-size:17px;color:var(--soft)}
+.scale{padding-top:34px;position:relative}
+.ticks{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));height:64px;border-bottom:2px solid var(--ink)}
+.ticks i{border-left:1px solid var(--ink);height:26px;align-self:end;font-style:normal;position:relative}
+.ticks i.w{height:52px;border-left-width:2px}
+.ticks i.p{background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 8px no-repeat}
+.ptr{position:absolute;top:0;height:98px;width:4px;margin-left:-2px;background:var(--or)}
+.ptr b{position:absolute;top:0;left:4px;background:var(--or);color:#0c0d0e;padding:3px 9px;font-weight:600;font-size:14px;white-space:nowrap;line-height:1.4}
+.ptr.r b{left:auto;right:4px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;padding-top:8px;color:var(--soft)}
+.zones .on{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.pan{background:var(--pan);border-radius:10px;padding:clamp(18px,2.4vw,28px)}
+.blk{background:var(--inv);color:var(--invt);border-radius:10px;padding:clamp(18px,2.4vw,28px)}
+.blk .soft{color:var(--invs)}
+.stk>*+*{margin-top:14px}
+ol.how{margin:0;margin-top:10px!important;padding-left:22px}ol.how li{padding:4px 0 4px 4px}
+.trk{border-top:1px solid var(--line);padding-top:14px}
+.chk{list-style:none;padding:0;margin:0;margin-top:14px!important}
+.chk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);align-items:baseline}
+.chk.d li{grid-template-columns:62px minmax(0,1fr)}
+form label{display:block;font-weight:500;margin-bottom:6px}
+textarea,input[type=text],.sel{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:16px}
+textarea{resize:vertical;min-height:76px;display:block}.sel{width:auto;padding:0 10px}
+input[type=file]{max-width:100%;font-size:15px;min-height:44px;padding-top:8px}
+.host{border:2px dashed var(--or);border-radius:10px;padding:clamp(16px,2.2vw,24px)}
+.tag{background:var(--or);color:#0c0d0e;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.lb.e{grid-template-columns:34px minmax(0,1fr) 84px 44px;padding:6px 0}.lb.te{grid-template-columns:minmax(0,1fr) 84px 20px;padding:6px 0}.lb.e .btn2{padding:0;font-size:20px}
+#bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:14px 0;margin-top:28px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lnk{color:inherit}a.btn,a.btn2{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit}a.btn{color:#0c0d0e}
+.btn{background:var(--or);color:#0c0d0e;border:0;border-radius:6px;padding:0 20px;font-weight:600}
+.btn2{background:none;border:1px solid var(--line);border-radius:6px;padding:0 14px}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.err{color:var(--ort);font-weight:500}
+.post{border-top:2px solid var(--ink);padding:18px 0 26px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 28px}
+.post dl{margin:0;max-width:68ch}.post dt{font-size:14px;color:var(--soft);margin-top:10px}.post dt:first-child{margin-top:0}.post dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.lb{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.3fr) 40px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lb u{height:10px;background:var(--line);display:block;text-decoration:none}.lb u i{display:block;height:100%;background:var(--ink)}
+.lb b{font-weight:600;text-align:right}.lb.me{font-weight:600}.lb.me u i{background:var(--or)}
+.lb.gap{border-top:2px dashed var(--soft)}
+.lb.t{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px}
+.big{font-size:clamp(44px,7vw,72px);font-weight:500;line-height:1;letter-spacing:-.04em}
+details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:16px;padding:18px 0;cursor:pointer;align-items:baseline;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1}details[open] summary::after{content:"\2212"}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:26px}
+.now{background:var(--or);color:#0c0d0e;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin-left:8px;white-space:nowrap;letter-spacing:0}
+.rub{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.rub div{background:var(--ink);color:var(--bg);padding:14px 12px;font-size:14px;line-height:1.35}.rub b{display:block;font-size:30px;font-weight:500;line-height:1.1}
+.rh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.rh div{padding:14px 16px 0 0}.rh b{font-weight:600}
+@media(max-width:820px){.two,.g3,.f2{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rub{grid-template-columns:minmax(0,1fr)}.rub div{grid-column:auto!important}.rh{grid-template-columns:repeat(2,minmax(0,1fr))}summary{grid-template-columns:minmax(0,1fr) 20px}summary .d{grid-row:2}summary::after{grid-column:2;grid-row:1}}
+</style>
+</head>
+<body>
+<div id="pv" hidden><div class="in"><strong>Host view</strong>
+<label>Show it on <select id="stage"><option value="t">Today</option><option value="0">Before launch</option><option value="1">Week 1</option><option value="2">Week 2</option><option value="3">Week 3</option><option value="4">Day 21</option><option value="5">Break between sprints</option></select></label>
+<span id="live" role="status"></span><button id="pub" type="button" hidden>Copy changes for GitHub</button><a id="gh" href="https://github.com/kohli110059-arch/cop2-sprints/edit/main/data.json" target="_blank" rel="noopener" hidden>Open the GitHub file</a></div></div>
+<nav aria-label="Main"><div class="in"><b>COP 2.0</b><a href="#week">This week</a><a href="#community">Community</a><a href="#leaderboard">Leaderboard</a><a href="#sprints">Sprints</a><a href="#how">How it works</a></div></nav>
+<main class="in" id="main"></main>
+<script id="data" type="application/json">{"posts":[],"scores":{}}</script>
+<script id="app">
+{
+// Participants open this page on GitHub Pages, where it reads data.json next to it.
+// The host edits a private working copy (db) on claude.ai, copies it, and pastes it into data.json.
+const LIVE=JSON.parse(document.getElementById('data').textContent);
+const S=[
+['AI in my day',[
+['Summarize a long email or chat thread','Pick a thread of 10+ messages. Ask the AI tool for the decisions, open questions and owners. Check it against the thread and fix one thing.','The summary (redacted), one thing it got wrong, minutes saved'],
+["Draft next week's team agenda","Paste last meeting's notes. Ask for an agenda with time boxes and owners. Edit it and send it to your team.","Before and after screenshot, and whether you'd do it again"],
+['Teach one person your best prompt','Sit with one team member for 10 minutes. They run your prompt on their own work. Ask what they would change.','Who you taught (role only), what they tried, their reaction']],
+2,['An agenda for a client review','The weekly ops huddle','Sprint planning']],
+['Better decisions with AI',[
+["Stress-test a decision you're about to make",'Describe the decision and your reasoning. Ask the AI to argue against it and list 3 risks you missed. Decide whether anything changes.','The strongest counter-argument and whether it changed your mind'],
+['Find the themes in a batch of feedback','Take 20+ comments with names removed. Ask for the top 3 themes with example quotes. Check one theme against the raw data.','The 3 themes and one the AI missed or overstated'],
+['Use AI live in a team discussion','In your next team meeting, take 10 minutes to have the AI generate options for a real problem. The team picks one and improves it.','The problem, the option chosen, how the team reacted']],
+2,['Client feedback or win/loss notes','Incident or service tickets','User research or app store reviews']],
+['Automate a team routine',[
+['Find where AI fits in one weekly routine','List the steps of a routine your team repeats every week. Ask the AI which steps it could draft, check or speed up. Pick one step.','The routine, the step you picked, and why'],
+['Build a reusable prompt for that step','Write a prompt that works every week with only the inputs changing. Test it twice on real inputs and fix what breaks.','The prompt itself, plus one output'],
+['Hand it over','Give the prompt to the team member who owns that step. Ask them to use it once this week and time it.','Minutes before and after, and what they changed in the prompt']],
+1,['Weekly pipeline or account update','Weekly status or SLA report','Release notes or standup summary']],
+['Use AI responsibly',[
+['Fact-check one AI answer','Ask the AI a factual question from your work. Verify each claim against a trusted source. Count what was right, wrong or unverifiable.','The question, your score (such as 4 of 5 right), and the error you caught'],
+['Risk-check one team use of AI','Pick a way your team already uses AI. Check what data goes in, whether it could be confidential, and who reviews the output.','The use case, the biggest risk, one fix'],
+['Agree 3 team rules for safe AI use','In 10 minutes with your team, agree 3 short rules, such as "no client names in prompts." Pin them where the team works.','Your 3 rules']],
+2,['AI-drafted client emails or proposals','AI used on employee or vendor data','AI-generated code or specs']],
+['Measure the value',[
+['Time one task with and without AI','Pick a task you do often. Do it once your usual way and once with AI, timing both. Compare quality too.','Minutes without and with AI, and whether quality held up'],
+['Size the value of one team use case','Take one AI use from your team. Estimate how often it happens and the minutes saved each time. Multiply to hours a month.','Hours saved a month, and your assumptions'],
+['Share the number','Share your hours-saved number with your manager or team in one message or meeting, and ask what to scale next.','What you shared, and the reply']],
+2,['Proposal or follow-up drafting','Report building or ticket triage','Code review or test writing']],
+['Coach your team on AI',[
+['Write your AI story in 3 lines','Write what you used to do, what you do now with AI, and what changed. Use the AI to tighten it, then keep your own voice.','Your 3 lines'],
+['Run a 15-minute AI moment with your team','Open a team meeting with your story. Then each person names one task they would try AI on this week.','The tasks your team named'],
+['Pair a skeptic with an enthusiast','Pick the most and least AI-confident people on your team. Ask them to do one real task together with AI this week.','What they worked on and what the skeptic said afterwards']],
+3,['A client prep task','A process document or report','A spec, test plan or bug triage']]];
+const T=['Customer-facing','Operations','Tech and Product'],V=['Use','Apply','Lead'];
+// Timeline: change FIRST or BREAK here and every date on the page follows.
+const FIRST='2027-01-11',LEN=21,BREAK=7;
+const Q=['What did I try?','What happened? Add a number if you have one',"What didn't work?",'What will I keep doing or change?'],HQ="What is the one AI habit I'll keep?";
+// Samples: shown only to the host, and only until real posts or scores exist.
+const P=[['Ananya R.',2,10,10],['Marcus T.',0,10,9],['Divya K.',1,9,10],['Sam O.',2,9,9],['Rahul M.',0,9,8],['Leila H.',1,8,10],['Tom B.',2,9,8],['Priya S.',0,8,9],['Jonas W.',1,9,9],['Mei L.',2,10,8],['Carlos V.',0,7,9],['Nadia F.',1,9,7],['Owen P.',2,7,8],['Grace A.',0,6,0],['Hiro N.',1,7,8],['Ellen D.',2,0,6],['You',1,8,9]].map(p=>[p[0],T[p[1]],p[2],p[3],0,0]);
+const SP=[
+[1,'Ananya R.',2,['Summarized a 34-message release thread and asked for decisions, open questions and owners.','It took 4 minutes instead of about 25.','It listed a decision we had reversed later in the thread.',"I'll ask it to flag anything that changed along the way."]],
+[1,'Marcus T.',0,['Used it on a long client email chain before a call.','Found two questions we had never answered. Saved about 15 minutes.','It gave one action to the wrong person.','Same prompt before every client call.']],
+[1,'Divya K.',1,['Summarized a vendor escalation thread.','I had the full picture in 5 minutes.','It sounded sure about a date nobody had confirmed.',"I'll check every date myself."]],
+[1,'Mei L.',2,['Ran it on a week of design review chat.','12 open questions became 4 real ones.','It treated a joke as a decision.',"I'll remove side chat before pasting."]],
+[1,'Sam O.',2,['Summarized an incident channel for my manager.','Ready in 6 minutes. It usually takes half an hour.','The order of events was wrong.','Ask for a timeline first, then the summary.']],
+[2,'Leila H.',1,["Drafted Monday's ops huddle agenda from last week's notes.",'A 40-minute meeting finished in 28.','The time boxes were too tight for the incident review.',"I'll tell it which item always runs long."]],
+[2,'Priya S.',0,['Built the agenda for a quarterly client review.','The first draft was 80% there. I spent 10 minutes on it, not 30.','It missed the renewal, which was the whole point.','Start with the goal of the meeting, then the notes.']],
+[2,'Tom B.',2,['Sprint planning agenda from our retro notes.','The team saw it a day early and came prepared.','It made up an owner for one item.','Always check the owners before sending.']],
+[2,'Jonas W.',1,['Agenda for a vendor review.','We covered every item for the first time in months.','It gave small topics as much time as big ones.',"I'll rank the topics before I paste them."]],
+[2,'Carlos V.',0,['Turned three call notes into one account agenda.','Saved about 20 minutes.','It mixed up two clients with similar names.','One client per prompt.']],
+[3,'Sam O.',2,['Showed a test lead my summary prompt.','They ran it on a bug thread and finished in 6 minutes.','My prompt was too tied to my own work.','They added "group by severity". I kept it.']],
+[3,'Rahul M.',0,['Taught an account manager my call-prep prompt.','They used it twice more the same day.','Ten minutes was short for setup and practice.',"I'll do one more person each month."]],
+[3,'Nadia F.',1,['Showed a shift lead how I draft handover notes.','Their handover took 5 minutes, down from 15.','They pasted in too much at first.','Start with one short example.']],
+[3,'Ananya R.',2,['Taught a product manager my agenda prompt.','They rewrote it for user interviews.','I talked too much and they typed too little.','Let them drive from the start.']],
+[3,'Leila H.',1,['Paired with a new analyst on report summaries.','They found an error I had missed.','The tool was slow and we lost a few minutes.','Have a second example ready.']],
+[4,'Divya K.',1,['Ask AI what is unconfirmed before I reply to any escalation.']],
+[4,'Mei L.',2,['Send an AI-drafted agenda the day before every team meeting.']],
+[4,'Marcus T.',0,['Run my call-prep prompt before every client call.']],
+[4,'Jonas W.',1,['Rank my topics first, then ask for the agenda.']],
+[4,'Tom B.',2,['Check names, dates and owners in every AI draft.']]].map((x,i)=>({id:'x'+i,s:0,w:x[0],n:x[1],t:T[x[2]],a:x[3],u:''}));
+
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],K='cop2-platform-2';
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(sp,n=1)=>{const[y,m,d]=FIRST.split('-').map(Number);return new Date(y,m-1,d+sp*(LEN+BREAK)+n-1)},F=d=>M[d.getMonth()]+' '+d.getDate(),FD=d=>DN[d.getDay()]+', '+F(d);
+const now=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())},gap=(a,b)=>Math.round((a-b)/864e5);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s'),url=u=>/^https:\/\/\S+$/i.test(u||'')?u:'';
+const words=a=>a.join(' ').trim().split(/\s+/).filter(Boolean).length;
+const steps=t=>t.match(/[^.]+\.(?:"|(?=\s|$))/g)||[t];
+
+let st={stage:'t',draft:{},me:'',pick:''};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+let host=false,db=null,load='on',posts=LIVE.posts,scores=LIVE.scores,ed=null,note='',find='';
+
+// Where we are: s,w = sprint and week on screen (w 0 = waiting to start); ls,lw = latest sprint and week that has begun
+function at(){
+ const n=S.length,t=now();let s=0;while(s<n-1&&t>day(s,LEN))s++;
+ const d=gap(t,day(s))+1;
+ if(!host||st.stage==='t'){
+  if(d>LEN)return{end:1,s,w:0,ls:s,lw:4,d:0};
+  if(d<1)return{s,w:0,ls:s?s-1:-1,lw:s?4:0,d:0,left:1-d};
+  const w=d===LEN?4:Math.ceil(d/7);return{s,w,ls:s,lw:w,d}}
+ const v=+st.stage;
+ if(v===5&&s<n-1)return{s:s+1,w:0,ls:s,lw:4,d:0,left:BREAK};
+ if(v===0||v===5)return{s,w:0,ls:s?s-1:-1,lw:s?4:0,d:0,left:Math.max(1,1-d)};
+ return{s,w:v,ls:s,lw:v,d:[0,3,10,17,21][v]}}
+const tname=(s,w)=>w===4?"The AI habit I'll keep":S[s][1][w-1][0];
+const wname=w=>w===4?'Day 21':'Week '+w;
+const due=(s,w)=>FD(day(s,Math.min(w,3)*7));
+
+function scale(c){const d=c.d;let h='';for(let i=1;i<=21;i++)h+=`<i class="${i%7===1?'w ':''}${i<=d?'p':''}"></i>`;
+ return `<div class="scale" role="img" aria-label="${d?'Day '+d+' of 21':'21-day scale, starts '+F(day(c.s))}"><div class="ticks">${h}</div><div class="ptr${d>12?' r':''}" style="left:${d?(d-.5)/21*100:0}%"><b>${d?'Day '+d+' · '+F(day(c.s,d)):'Starts '+F(day(c.s))}</b></div><div class="zones">${V.map((v,i)=>`<span class="${c.w&&Math.min(c.w,3)===i+1?'on':''}">Week ${i+1}<br>${v}</span>`).join('')}</div></div>`}
+function taskPanel(s,w,h){const x=S[s],t=x[1][w-1];return `<section class="pan stk"><h2>${h||'How to do it'}</h2><ol class="how">${steps(t[1]).map(x=>`<li>${x.trim()}</li>`).join('')}</ol>${x[2]===w?`<div class="trk"><strong>Ideas for your team</strong><br>${x[3].map((e,i)=>T[i]+': '+e[0].toLowerCase()+e.slice(1)).map(e=>e.replace('aI','AI').replace('sLA','SLA')).join('<br>')}</div>`:''}<div class="trk"><strong>What to share</strong><br>${t[2]}</div><p class="soft sm">Keep client names, personal data and confidential material out of AI tools and out of your post.</p></section>`}
+
+const key=(s,w)=>s+'-'+w;
+function form(s,w){const h=w===4,k=key(s,w),d=st.draft[k]||[];
+ return `<form class="stk rf" data-s="${s}" data-w="${w}">${(h?[HQ]:[...Q,'The prompt I used, if you want to share it']).map((q,i)=>`<div><label for="r${k}-${i}">${q}</label><textarea id="r${k}-${i}" data-i="${i}">${E(d[i])}</textarea></div>`).join('')}
+ ${h?'':`<p><strong>Have a screenshot?</strong> Attach it in the Teams channel, in the same post as your text.</p>`}
+ <div class="act"><button class="btn">Copy my text</button><span class="soft sm" id="wc${k}"></span></div><p id="er${k}" role="status"></p></form>`}
+function textOf(s,w,a){const q=w===4?[HQ]:[...Q,'The prompt I used'];return `Sprint ${s+1}, ${wname(w)}: ${tname(s,w)}\n\n`+q.map((x,i)=>a[i]?x.replace(/\? .*/,'?')+'\n'+a[i]:'').filter(Boolean).join('\n\n')}
+
+function week(){const c=at(),{s,w}=c;
+ if(c.end)return `<header><h1>All six sprints are done</h1><p class="sub">Thank you for taking part. The last top 5 reflections and the leaderboard stay open.</p></header>`;
+ if(!w)return `<header><h1>Sprint ${s+1} starts in ${plural(c.left,'day')}</h1><p class="sub">${s?`Take a short break. Your next 15 to 20 minute task opens here on ${FD(day(s))}.`:`You're enrolled. On ${FD(day(s))}, your first 15 to 20 minute task opens here.`}</p></header>${scale(c)}<div class="two">${taskPanel(s,1,'First task: '+S[s][1][0][0])}<section class="blk stk"><h2>Your three weeks</h2><ul class="chk d">${S[s][1].map((x,i)=>`<li><span class="soft">${F(day(s,i*7+1))}</span><span>${x[0]}</span></li>`).join('')}<li><span class="soft">${F(day(s,21))}</span><span>Share the one AI habit you'll keep</span></li></ul></section></div>`;
+ const h=w===4,li=(a,b)=>`<li><span>${a}</span><span class="soft sm">${b}</span></li>`;
+ return `<header><h1>${h?"Share the one AI habit you'll keep":tname(s,w)}</h1><p class="sub">${h?`Last day of Sprint ${s+1}. One question, one or two sentences, and 5 points. Post it in the Teams channel tonight, ${F(day(s,21))}.`:`Your task for week ${w} of Sprint ${s+1}. It takes 15 to 20 minutes, plus 5 to reflect. Post by ${due(s,w)}.`}</p></header>${scale(c)}
+ <div class="two"><div class="stk">${h?'':taskPanel(s,w)}<section class="pan stk"><h2>${h?'Your habit':'Reflect in 150 words or less'}</h2><p class="soft">Write here, copy your text, then paste it in the Teams channel.</p>${form(s,w)}</section>${h?`<details><summary><h3>Week 3 reflection, also due today</h3></summary><div style="padding-bottom:24px">${form(s,3)}</div></details>`:''}</div>
+ <section class="blk stk"><h2>${h?'Finish the sprint':'This week'}</h2><ul class="chk">${h?li('Post your habit in the Teams channel','5 points')+li('Post your week 3 reflection','Due today'):li('Do the task and post your reflection in the Teams channel','By '+F(day(s,w*7)))+li('Comment on 2 peers in the channel','2 points')}</ul><a href="#community" style="color:inherit">Read the top 5 peer reflections</a></section></div>`}
+
+const real=(s,w)=>posts.filter(p=>p.s===s&&p.w===w).sort((a,b)=>(a.at||0)-(b.at||0));
+const qa=(p)=>`<dl>${(p.w===4?[HQ]:Q).map((q,i)=>p.a[i]?`<dt>${q}</dt><dd>${E(p.a[i])}</dd>`:'').join('')}</dl>`;
+function community(){const c=at();
+ if(c.ls<0)return `<header><h1>Top reflections appear here from ${F(day(0))}</h1><p class="sub">Each week the host picks 5 reflections from the Teams channel, so you can see what other leaders tried and what didn't work.</p></header>`;
+ const opts=[];for(let s=c.ls;s>=0;s--)for(let w=s===c.ls?c.lw:4;w>0;w--)opts.push([s,w]);
+ let[s,w]=(opts.find(o=>key(...o)===st.pick)||opts[0]);
+ let L=real(s,w),smp=0;if(!L.length&&host&&s===0){L=SP.filter(p=>p.w===w);smp=1}
+ const n=smp?0:L.length;
+ return `<header><h1>Top 5 reflections</h1><p class="sub">${wname(w)}, ${tname(s,w)}. Picked by the host from the Teams channel, where you can read everyone's.</p></header>
+ <div><div class="act" style="margin-bottom:20px"><label for="flt">Show</label><select class="sel" id="flt">${opts.map(o=>`<option value="${key(...o)}"${key(...o)===key(s,w)?' selected':''}>Sprint ${o[0]+1}, ${wname(o[1])}</option>`).join('')}</select></div>
+ ${smp?'<p style="margin-bottom:16px"><span class="tag">Sample</span> Only you see these. Participants see an empty page until you add real ones.</p>':''}
+ ${L.slice(0,5).map(p=>`<article class="post"><div><h3>${E(p.n)}</h3><p class="soft sm">${E(p.t)}</p></div><div>${qa(p)}${url(p.u)?`<p style="margin-top:12px"><a class="lnk" href="${E(p.u)}" target="_blank" rel="noopener">See it in Teams</a></p>`:''}${host&&!smp?`<div class="act" style="margin-top:14px"><button class="btn2 sm" data-act="ep" data-id="${E(p.id)}">Edit</button><button class="btn2 sm" data-act="dp" data-id="${E(p.id)}">Remove</button></div>`:''}</div></article>`).join('')||(load==='wait'?'<p>Loading reflections.</p>':load==='off'?"<p>The reflections can't be reached right now. Check that you're signed in, then open the page again.</p>":"<p>The host hasn't added this week's top 5 yet.</p>")}</div>
+ ${host?postForm(s,w,n):''}`}
+function postForm(s,w,n){if(ed&&(ed.s!==s||ed.w!==w))ed=null;
+ if(!ed&&n>=5)return `<div class="host stk"><div class="act"><span class="tag">Host</span><h3>All 5 places are filled</h3></div><p>Edit or remove one above to change the list.</p><p role="status">${note}</p></div>`;
+ const d=ed||{n:'',t:'',a:[],u:''};
+ return `<form class="host stk" id="pf" data-s="${s}" data-w="${w}"><div class="act"><span class="tag">Host</span><h3>${d.id?'Edit this reflection':`Add a reflection, ${n} of 5 added`}</h3></div><p class="soft">Paste each answer from the participant's post in Teams.</p>
+ <div class="f2"><div><label for="pn">Name</label><input type="text" id="pn" value="${E(d.n)}"></div><div><label for="pt">Team or role (optional)</label><input type="text" id="pt" value="${E(d.t)}"></div></div>
+ ${(w===4?[HQ]:Q).map((q,i)=>`<div><label for="pa${i}">${q}</label><textarea id="pa${i}" data-a>${E(d.a[i])}</textarea></div>`).join('')}
+ <div><label for="pu">Link to the Teams post (optional)</label><input type="text" id="pu" value="${E(d.u)}"></div>
+ <div class="act"><button class="btn">${d.id?'Save changes':'Add to top 5'}</button>${d.id?'<button type="button" class="btn2" data-act="cp">Cancel</button>':''}</div><p role="status" id="pe">${note}</p></form>`}
+
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const MAX=[0,10,20,30,35],WK=['','week 1','week 2','week 3','Day 21'];
+let bsel=null,le=null;const bs=()=>{const l=Math.max(0,at().ls);return bsel!==null&&bsel<=l?bsel:l};
+const saved=s=>{const d=scores['s'+(s+1)];return d&&Array.isArray(d.rows)&&d.rows.length?d:null};
+function rank(rows){const A=rows.map(x=>({n:String(x[0]),x:+x[1]||0})).sort((a,b)=>b.x-a.x||a.n.localeCompare(b.n));A.forEach((p,i)=>p.r=i&&A[i-1].x===p.x?A[i-1].r:i+1);return A}
+const EARN=s=>{const q=Math.floor(s/3)*3;return `<div class="blk stk"><h3>What you can earn</h3><p><strong>Sprint Finisher</strong><br><span class="soft">All 3 reflections and the Day 21 habit</span></p><p><strong>Sprint Top 3</strong><br><span class="soft">Highest points, invited to present at the show-and-tell</span></p><p><strong>AI Leader of the Quarter</strong><br><span class="soft">Highest total across the quarter's three sprints, ${q+1} to ${q+3}</span></p></div>`};
+function board(){const c=at(),s=bs();if(le&&le.s===s&&host)return editor(s);
+ const pk=c.ls>0?`<div class="act" style="margin-top:16px"><label for="bsp">Show</label><select class="sel" id="bsp">${Array.from({length:c.ls+1},(_,i)=>c.ls-i).map(i=>`<option value="${i}"${i===s?' selected':''}>Sprint ${i+1}</option>`).join('')}</select></div>`:'';
+ let d=saved(s),smp=0;const cur=scores['s'+(s+1)]||{};
+ if(!d&&host&&s===0&&st.stage!=='0'){const k=Math.max(1,Math.min(2,c.lw-1));smp=1;d={wk:k,rows:P.map(p=>[p[0],k>1?p[2]+p[3]:p[2]]),tr:T.map((t,i)=>[t,[k>1?80:100,100,83][i]])}}
+ const H=host?`<div class="act" style="margin-top:18px"><span class="tag">Host</span><button class="btn" data-act="le">Edit names and scores</button>${cur.prev?'<button class="btn2" data-act="undo">Undo last save</button>':''}<span role="status">${note}</span></div>`:'';
+ if(!d)return `<header><h1>${load==='off'&&c.ls>=0?"Scores can't be reached right now":(host&&st.stage!=='t')||now()<day(s,9)?'The first scores arrive '+F(day(s,9)):`Sprint ${s+1} scores are on their way`}</h1><p class="sub">${load==='off'&&c.ls>=0?"Check that you're signed in, then open the page again.":`Everyone starts Sprint ${s+1} at zero. You'll see the top 10 here, and the board resets every sprint.`}</p>${pk}${H}</header>`;
+ const A=rank(d.rows),w=MAX[d.wk]?d.wk:1,max=MAX[w],mn=smp?'You':st.me,me=mn?A.find(p=>p.n===mn):null,top=A.slice(0,10);if(me&&smp&&!top.includes(me)&&me.r<=10)top[9]=me;
+ const row=(p,g)=>`<div class="lb${p===me?' me':''}${g?' gap':''}"><span>${p.r}</span><span>${E(p.n)}</span><u><i style="width:${Math.min(100,p.x/max*100)}%"></i></u><b>${p.x}</b></div>`;
+ const tied=me&&A.filter(p=>p.r===me.r).length>1,TM=(d.tr||[]).filter(t=>t[1]!==''&&t[1]!=null).sort((a,b)=>b[1]-a[1]);
+ return `<header><h1>${me?`You're ${tied?'tied for ':'in '}${ord(me.r)} place with ${plural(me.x,'point')}`:`Sprint ${s+1} leaderboard`}</h1><p class="sub">After ${WK[w]} of Sprint ${s+1}, out of ${max}.${s<S.length-1?` The board resets when Sprint ${s+2} starts on ${F(day(s+1))}.`:''}</p>${pk}${H}${smp?'<p style="margin-top:12px"><span class="tag">Sample</span> Only you see these names and scores. They disappear when you save your own.</p>':''}</header>
+ <div class="two"><section><h2 style="margin-bottom:14px">Top 10</h2>${top.map(p=>row(p)).join('')}${me&&!top.includes(me)?row(me,1):''}
+ ${A.length>10&&!smp?`<div style="margin-top:22px"><label for="find" style="display:block;font-weight:500;margin-bottom:6px">${me?'Not you? Find your name':'Not in the top 10? Find your name'}</label><input type="text" id="find" autocomplete="off" value="${E(find)}"><div id="hits" class="act" style="margin-top:10px"></div></div>`:''}</section>
+ <section class="stk">${TM.length?`<h2>Tracks by completion</h2><div>${TM.map(t=>`<div class="lb t"><span>${E(t[0])}</span><u><i style="width:${+t[1]||0}%"></i></u><b>${+t[1]||0}%</b></div>`).join('')}</div><p class="soft sm">Share of leaders who have posted every reflection so far.</p>`:''}${EARN(s)}</section></div>`}
+function hits(){const h=$('hits');if(!h)return;const R=(saved(bs())||{rows:[]}).rows,q=find.trim().toLowerCase();if(q.length<2){h.innerHTML='';return}
+ const L=R.filter(x=>String(x[0]).toLowerCase().includes(q));
+ h.innerHTML=L.slice(0,6).map(x=>`<button type="button" class="btn2" data-act="me" data-me="${E(x[0])}">${E(x[0])}</button>`).join('')+(L.length>6?'<span class="soft sm">Keep typing to narrow it down.</span>':L.length?'':'<span class="soft sm">No name matches.</span>')}
+
+// Host editor: the same board, with the names and scores as fields
+const blank=n=>Array.from({length:n},()=>['','']);
+function openEd(s){const d=saved(s),c=at();le=d?{s,wk:d.wk||1,rows:rank(d.rows).map(p=>[p.n,String(p.x)]),tr:T.map(t=>[t,String(((d.tr||[]).find(x=>x[0]===t)||[])[1]??'')])}:{s,wk:c.ls===s?Math.max(1,Math.min(4,c.lw===4&&c.w===0?4:c.lw-1)):c.ls<0?1:4,rows:[],tr:T.map(t=>[t,''])};
+ if(le.rows.length<10)le.rows.push(...blank(10-le.rows.length))}
+const rowEd=(x,i)=>`<div class="lb e"><span>${i+1}</span><input type="text" id="n${i}" data-r="${i}" data-c="0" aria-label="Name ${i+1}" autocomplete="off" value="${E(x[0])}"><input type="text" id="v${i}" data-r="${i}" data-c="1" inputmode="decimal" aria-label="Score ${i+1}" autocomplete="off" value="${E(x[1])}"><button type="button" class="btn2" data-act="lx" data-i="${i}" aria-label="Remove row ${i+1}">&times;</button></div>`;
+function editor(s){return `<form id="sf"><header><h1>Edit the Sprint ${s+1} leaderboard</h1><p class="sub">Type names and scores in any order. The board sorts them when you save.</p><div class="act" style="margin-top:16px"><label for="wk">Scores after</label><select class="sel" id="wk">${[1,2,3,4].map(i=>`<option value="${i}"${i===le.wk?' selected':''}>${i<4?'Week '+i:'Day 21'}, out of ${MAX[i]}</option>`).join('')}</select></div></header>
+ <div class="two" style="margin-top:32px"><section><h2 style="margin-bottom:14px">Names and scores</h2>${le.rows.map(rowEd).join('')}<div class="act" style="margin-top:14px"><button type="button" class="btn2" data-act="la">Add a name</button></div><p class="soft sm" style="margin-top:10px">Have a long list? Copy the name and score columns in Excel and paste them into the first name box. The rows fill in by themselves.</p></section>
+ <section class="stk"><h2>Tracks by completion</h2><div>${le.tr.map((t,i)=>`<div class="lb te"><label for="t${i}">${t[0]}</label><input type="text" id="t${i}" data-t="${i}" inputmode="decimal" value="${E(t[1])}"><span>%</span></div>`).join('')}</div><p class="soft sm">Leave a track empty to hide it.</p>${EARN(s)}</section></div>
+ <div class="act" id="bar"><button class="btn">Save leaderboard</button><button type="button" class="btn2" data-act="lc">Cancel</button><span role="status" id="se">${note}</span></div></form>`}
+const num=v=>{v=String(v).trim().replace('%','');return v===''?NaN:Number(v)};
+function check(){const max=MAX[le.wk],rows=[],seen={};for(let i=0;i<le.rows.length;i++){const n=le.rows[i][0].trim(),v=le.rows[i][1].trim();if(!n&&!v)continue;
+  if(!n)return{er:`Row ${i+1} has a score but no name.`,id:'n'+i};const x=num(v);if(!(x>=0&&x<=max))return{er:`${n} needs a score from 0 to ${max}.`,id:'v'+i};
+  const k=n.toLowerCase();if(k in seen)return{er:`${n} is in rows ${seen[k]+1} and ${i+1}. Add an initial or remove one.`,id:'n'+i};seen[k]=i;rows.push([n,x])}
+ if(!rows.length)return{er:'Add at least one name and score.',id:'n0'};const tr=[];for(let i=0;i<le.tr.length;i++){const t=le.tr[i];if(!t[1].trim())continue;const x=num(t[1]);if(!(x>=0&&x<=100))return{er:`${t[0]} needs a percentage from 0 to 100.`,id:'t'+i};tr.push([t[0],x])}
+ return{rows,tr}}
+
+function sprints(){const c=at();return `<header><h1>Six sprints, ${M[day(0).getMonth()]} to ${M[day(S.length-1,21).getMonth()]} ${day(0).getFullYear()}</h1><p class="sub">Each one lasts 21 days with one short task a week. Then there's a week off, and every sprint starts on a Monday. First you use AI yourself, then with your team's work, then you lead someone else.</p></header><div>${S.map((s,i)=>`<details${i===c.s?' open':''}><summary><h2>${i+1}. ${s[0]}${i===c.s&&c.w?'<span class="now">Now</span>':''}</h2><span class="soft d">${F(day(i))} to ${F(day(i,21))}</span></summary><div class="g3">${s[1].map((t,j)=>`<div class="stk"><p class="soft sm">Week ${j+1}, ${V[j]}</p><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div></details>`).join('')}</div>`}
+
+function how(){return `<header><h1>About 25 minutes a week</h1><p class="sub">Do one task, tell the community what happened, and learn from two peers. That's the whole commitment.</p></header>
+ <section><h2 style="margin-bottom:16px">Your week</h2><div class="rh"><div><b>Monday</b><p class="soft">Your new task opens here</p></div><div><b>Friday</b><p class="soft">The host shares the top 5 reflections</p></div><div><b>Sunday</b><p class="soft">Your reflection is due in the Teams channel</p></div><div><b>Tuesday</b><p class="soft">The leaderboard is updated</p></div></div></section>
+ <section><h2 style="margin-bottom:16px">How 10 points add up each week</h2><div class="rub">${[[2,'Posted by Sunday with a screenshot or prompt'],[3,'Specific about what you did'],[3,'Shows a result or an honest lesson, including what failed'],[2,'Comments on 2 peers']].map(r=>`<div style="grid-column:span ${r[0]}"><b>${r[0]}</b>${r[1]}</div>`).join('')}</div><p class="soft" style="margin-top:12px">Your Day 21 habit post adds 5, so a full sprint is worth 35 points.</p></section>
+ <div class="two"><section class="stk"><h2>Common questions</h2><div>${[['Where do I post?','In the Teams channel. Write your answers here, copy them, paste them there and attach your screenshot.'],['What if something went wrong?','Say so. An honest lesson scores the same as a good result.'],['How long should my post be?','150 words or less across the four questions.'],['Where can I read everyone\'s reflections?','In the Teams channel. The Community page shows only the top 5.']].map(q=>`<div class="trk" style="padding-block:14px"><h3>${q[0]}</h3><p class="soft" style="margin-top:6px">${q[1]}</p></div>`).join('')}</div></section><section class="blk stk"><h2>Keep it safe</h2><p>Remove client names, personal data and confidential material before you use an AI tool or post a screenshot.</p><p class="soft">Stuck or short on time? Ask in the Teams channel.</p></section></div>`}
+
+const R={week,community,leaderboard:board,sprints,how},m=$('main');
+const view=()=>{const h=location.hash.slice(1);return R[h]?h:'week'};
+const clean=()=>({posts:posts.map(({id,s,w,n,t,a,u,at})=>({id,s,w,n,t,a,u,at})).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)),scores:Object.fromEntries(Object.keys(scores).sort().filter(k=>scores[k].rows&&scores[k].rows.length).map(k=>[k,{wk:scores[k].wk,rows:scores[k].rows,tr:scores[k].tr||[]}]))});
+let fail='';
+const out=()=>JSON.stringify(clean(),null,1)+'\n';
+function bar(){if(!host)return;const on=load==='on'&&!!db,same=on&&out()===(st.sent||JSON.stringify(LIVE,null,1)+'\n');$('pub').hidden=$('gh').hidden=!on;$('live').textContent=fail||(load==='off'?"Your saved posts and scores can't be reached right now.":load==='wait'?'Loading.':!same?"You have changes participants can't see yet.":st.sent?'Copied. In the GitHub file, select everything, paste over it and press Commit changes.':'Nothing to copy yet.')}
+$('pub').onclick=async()=>{if(le||(ed&&view()==='community')){fail='Save or cancel your open edit first.';bar();fail='';return}
+ const t=out();try{await navigator.clipboard.writeText(t);st.sent=t;save()}catch(e){fail='Your browser blocked copying. Ask Claude to update the page for you.'}bar();fail=''};
+function draw(){const v=view();$('pv').hidden=!host;bar();$('stage').value=st.stage;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));m.innerHTML=R[v]();m.querySelectorAll('.rf').forEach(count);hits()}
+// Data arriving must not wipe a field someone is typing in.
+const soft=()=>{if(le&&view()==='leaderboard')return;const a=document.activeElement;if(a&&m.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;draw()};
+const vals=f=>[...f.querySelectorAll('[data-i]')].map(x=>x.value.trim());
+function count(f){const w=+f.dataset.w;if(w===4)return;const n=words(vals(f).slice(0,4)),e=$('wc'+key(f.dataset.s,w));e.textContent=n+' of 150 words';e.className=n>150?'sm err':'soft sm'}
+const go=()=>{ed=null;note='';find='';draw()};
+addEventListener('hashchange',()=>{go();scrollTo(0,0)});
+$('stage').onchange=e=>{st.stage=e.target.value;st.pick='';save();go()};
+const grab=f=>({...(ed||{}),s:+f.dataset.s,w:+f.dataset.w,n:$('pn').value.trim(),t:$('pt').value.trim(),u:$('pu').value.trim(),a:[...f.querySelectorAll('[data-a]')].map(x=>x.value.trim())});
+m.addEventListener('input',e=>{const t=e.target,f=t.closest('form');
+ if(t.id==='find'){find=t.value;hits()}else if(t.dataset.r)le.rows[+t.dataset.r][+t.dataset.c]=t.value;else if(t.dataset.t)le.tr[+t.dataset.t][1]=t.value;else if(f&&f.id==='pf')ed=grab(f);
+ else if(f&&f.matches('.rf')){st.draft[key(f.dataset.s,f.dataset.w)]=vals(f);save();count(f)}});
+m.addEventListener('change',e=>{const t=e.target;if(t.id==='bsp'){bsel=+t.value;go();$('bsp').focus()}
+ else if(t.id==='flt'){st.pick=t.value;save();go();$('flt').focus()}
+ else if(t.id==='wk')le.wk=+t.value});
+const put=async(fn,ok)=>{if(!db){note="Not saved. This page can't reach its storage. Open it from claude.ai while signed in.";return false}
+ try{await fn();note=ok;return true}catch(e){note='Not saved. '+(e&&e.code==='quota_exceeded'?'Storage is full.':'Please try again.');return false}};
+const busy=f=>{const b=f.querySelector('button.btn,button');if(b.disabled)return true;b.disabled=true;return false};
+m.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.matches('.rf')){const s=+f.dataset.s,w=+f.dataset.w,a=vals(f),o=$('er'+key(s,w));if(!a.some(Boolean)){o.textContent='Write something first, then copy it.';f.querySelector('textarea').focus();return}
+  const t=textOf(s,w,a);try{await navigator.clipboard.writeText(t);o.innerHTML=`<strong>Copied.</strong> Paste it in the Teams channel${w===4?'.':' and attach your screenshot there.'}${words(a.slice(0,4))>150?' It is over 150 words, so trim it first.':''}`}
+  catch(x){o.innerHTML='Your browser blocked copying. Select this text and copy it:<textarea id="man" readonly style="margin-top:8px;min-height:160px"></textarea>';$('man').value=t;$('man').focus();$('man').select()}return}
+ if(f.id==='pf'){const p=ed=grab(f),err=!p.n?['Add the name.','pn']:!p.a.some(Boolean)?['Paste at least one answer.','pa0']:p.u&&!url(p.u)?['The Teams link should start with https://','pu']:!p.id&&real(p.s,p.w).length>=5?['There are already 5 this week.','pn']:0;
+  if(err){$('pe').textContent=err[0];$(err[1]).focus();return}if(busy(f))return;
+  const id=p.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),doc={s:p.s,w:p.w,n:p.n,t:p.t,a:p.a,u:p.u,at:p.at||Date.now()};
+  if(await put(()=>db.doc('highlights/'+id).set(doc),p.id?'Changes saved. Press "Show changes to participants" at the top when ready.':'Added. When the list is ready, press "Show changes to participants" at the top.')){posts=[...posts.filter(x=>x.id!==id),{...doc,id}];ed=null}draw();return}
+ if(f.id==='sf'){const k=check(),say=t=>$('se').textContent=t;if(k.er){say(k.er);$(k.id).focus();return}
+  if(load!=='on'){say(load==='off'?"Not saved. This page can't reach its storage. Open it from claude.ai while signed in.":'Still loading. Try again in a moment.');return}if(busy(f))return;
+  const s=le.s;await store(s,{wk:le.wk,rows:k.rows,tr:k.tr},`Saved. ${plural(k.rows.length,'name')} on the board. Press "Show changes to participants" at the top when ready.`);draw();if(!le)scrollTo(0,0)}});
+// One document per sprint, with the version before it so a wrong save can be undone.
+async function store(s,d,ok){const k='s'+(s+1),o=saved(s),doc={...d,prev:o?{wk:o.wk,rows:o.rows,tr:o.tr||[]}:{wk:1,rows:[],tr:[]},at:Date.now()};if(await put(()=>db.doc('scores/'+k).set(doc),ok)){scores={...scores,[k]:doc};le=null}}
+m.addEventListener('paste',e=>{const t=e.target;if(!t.dataset||!t.dataset.r)return;const x=e.clipboardData.getData('text');if(!/[\t\n]/.test(x.trim()))return;e.preventDefault();
+ let L=x.replace(/\r/g,'').split('\n').filter(l=>l.trim()).map(l=>l.split('\t').map(v=>v.trim()));if(/^names?$/i.test(L[0][0]))L.shift();const i=+t.dataset.r,c=+t.dataset.c;
+ L.forEach((l,j)=>{const w=le.rows[i+j]||(le.rows[i+j]=['','']);if(c)w[1]=l[0];else{w[0]=l[0];if(l.length>1)w[1]=l[1]}});note=`${plural(L.length,'row')} pasted. Check them, then save.`;draw();note='';$('n'+i).focus()});
+m.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const k=b.dataset.act,id=b.dataset.id;
+ if(k==='me'){st.me=b.dataset.me;save();go();scrollTo(0,0)}
+ if(k==='ep'){const p=posts.find(x=>x.id===id);ed={...p,a:[...p.a]};note='';draw();$('pf').scrollIntoView({block:'start'});$('pn').focus({preventScroll:true})}
+ if(k==='cp'){ed=null;note='';draw()}
+ if(k==='dp'){if(b.dataset.sure){b.disabled=true;if(await put(()=>db.doc('highlights/'+id).delete(),'Removed.')){posts=posts.filter(x=>x.id!==id);if(ed&&ed.id===id)ed=null}draw()}else{b.dataset.sure=1;b.textContent='Yes, remove it'}}
+ if(k==='le'){note='';openEd(bs());draw();scrollTo(0,0);$('n0').focus({preventScroll:true})}
+ if(k==='lc'){le=null;note='';draw();scrollTo(0,0)}
+ if(k==='la'){le.rows.push(['','']);draw();$('n'+(le.rows.length-1)).focus()}
+ if(k==='lx'){const i=+b.dataset.i;le.rows.splice(i,1);if(!le.rows.length)le.rows.push(['','']);draw();$('n'+Math.min(i,le.rows.length-1)).focus()}
+ if(k==='undo'){b.disabled=true;const s=bs();await store(s,scores['s'+(s+1)].prev,'The previous version is back.');draw()}});
+draw();
+(async()=>{const c=window.claude;
+ if(!c||!c.use){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'}),d=await r.json();if(r.ok&&Array.isArray(d.posts)&&d.scores){posts=d.posts;scores=d.scores;soft()}}catch(e){console.warn('data.json could not be read',e)}return}
+ const u=await c.use('user').catch(()=>null);if(!u||!await u.canEdit().catch(()=>false))return;
+ host=true;load='wait';soft();$('pv').hidden=false;bar();
+ const off=()=>{load='off';soft();bar()},slow=setTimeout(()=>{if(load==='wait')off()},10000);
+ db=await c.use('db').catch(()=>null);if(!db){clearTimeout(slow);off();return}
+ const got={},ready=(n,s)=>{if(!s.metadata.fromCache)got[n]=1;if(got.p&&got.s){load='on';clearTimeout(slow)}soft();bar()};
+ db.collection('highlights').onSnapshot(q=>{posts=q.docs.map(d=>{const x=d.data();return{id:d.id,s:+x.s,w:+x.w,n:x.n||'',t:x.t||'',u:x.u||'',at:+x.at||0,a:Array.isArray(x.a)?x.a:[]}});ready('p',q)},off);
+ db.collection('scores').onSnapshot(q=>{scores=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));ready('s',q)},off)})();
+}
+</script>
+</body>
+</html>
