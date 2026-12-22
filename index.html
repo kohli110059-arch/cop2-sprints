@@ -307,10 +307,10 @@ m.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(f.id==='pf'){const p=ed=grab(f),err=!p.n?['Add the name.','pn']:!p.a.some(Boolean)?['Paste at least one answer.','pa0']:p.u&&!url(p.u)?['The Teams link should start with https://','pu']:!p.id&&real(p.s,p.w).length>=5?['There are already 5 this week.','pn']:0;
   if(err){$('pe').textContent=err[0];$(err[1]).focus();return}if(busy(f))return;
   const id=p.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),doc={s:p.s,w:p.w,n:p.n,t:p.t,a:p.a,u:p.u,at:p.at||Date.now()};
-  if(await put(()=>db.doc('highlights/'+id).set(doc),p.id?'Changes saved. Press "Show changes to participants" at the top when ready.':'Added. When the list is ready, press "Show changes to participants" at the top.')){posts=[...posts.filter(x=>x.id!==id),{...doc,id}];ed=null}draw();return}
+  if(await put(()=>db.doc('highlights/'+id).set(doc),p.id?'Changes saved. Press "Copy changes for GitHub" at the top when ready.':'Added. When the list is ready, press "Copy changes for GitHub" at the top.')){posts=[...posts.filter(x=>x.id!==id),{...doc,id}];ed=null}draw();return}
  if(f.id==='sf'){const k=check(),say=t=>$('se').textContent=t;if(k.er){say(k.er);$(k.id).focus();return}
   if(load!=='on'){say(load==='off'?"Not saved. This page can't reach its storage. Open it from claude.ai while signed in.":'Still loading. Try again in a moment.');return}if(busy(f))return;
-  const s=le.s;await store(s,{wk:le.wk,rows:k.rows,tr:k.tr},`Saved. ${plural(k.rows.length,'name')} on the board. Press "Show changes to participants" at the top when ready.`);draw();if(!le)scrollTo(0,0)}});
+  const s=le.s;await store(s,{wk:le.wk,rows:k.rows,tr:k.tr},`Saved. ${plural(k.rows.length,'name')} on the board. Press "Copy changes for GitHub" at the top when ready.`);draw();if(!le)scrollTo(0,0)}});
 // One document per sprint, with the version before it so a wrong save can be undone.
 async function store(s,d,ok){const k='s'+(s+1),o=saved(s),doc={...d,prev:o?{wk:o.wk,rows:o.rows,tr:o.tr||[]}:{wk:1,rows:[],tr:[]},at:Date.now()};if(await put(()=>db.doc('scores/'+k).set(doc),ok)){scores={...scores,[k]:doc};le=null}}
 m.addEventListener('paste',e=>{const t=e.target;if(!t.dataset||!t.dataset.r)return;const x=e.clipboardData.getData('text');if(!/[\t\n]/.test(x.trim()))return;e.preventDefault();
